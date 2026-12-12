@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b15">
+  <title>G0849 — Shadow Disguise</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Shadow Disguise home">
+        <span class="brand-mark" aria-hidden="true">◈</span>
+        <span>G0849 <b>SHADOW DISGUISE</b></span>
+      </a>
+      <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="true">
+        <span id="sound-icon" aria-hidden="true">♫</span> <span id="sound-label">SOUND ON</span>
+      </button>
+    </header>
+
+    <section class="game-frame" aria-label="Shadow Disguise game">
+      <canvas id="game-canvas" width="960" height="600" aria-label="Stealth game canvas"></canvas>
+      <section class="game-hud is-hidden" id="game-hud" aria-label="Gameplay status">
+        <div class="hud-level"><span id="hud-level-name">LEVEL 01</span><b id="hud-level-title">SHADOW TRAINING ROOM</b></div>
+        <div class="hud-stats">
+          <div class="hud-visibility"><i id="visibility-indicator"></i><span id="visibility-label">HIDDEN</span></div>
+          <div class="hud-meter-wrap"><span>DETECTION</span><div class="hud-meter"><i id="detection-fill"></i></div></div>
+          <div class="hud-score">SCORE <b id="score-value">0000</b></div>
+          <div class="hud-timer is-hidden" id="timer-wrap">TIME <b id="timer-value">75</b></div>
+        </div>
+        <div class="hud-buttons">
+          <button type="button" id="pause-button" aria-label="Pause game">Ⅱ</button>
+          <button type="button" id="restart-button" aria-label="Restart level">↻</button>
+        </div>
+      </section>
+
+      <section class="screen menu-screen" id="menu-screen">
+        <div class="menu-copy">
+          <p class="eyebrow"><span></span> A LIGHT-AND-SHADOW STEALTH GAME</p>
+          <h1>SHADOW<br><span>DISGUISE</span></h1>
+          <p class="intro">Stay out of the light. Slip through the shadows.<br>Make it to the exit without being seen.</p>
+          <div class="menu-actions">
+            <button class="button button-primary" id="start-button" type="button">BEGIN INFILTRATION <span>→</span></button>
+            <button class="button button-quiet" id="instructions-button" type="button">HOW TO PLAY <span>↗</span></button>
+          </div>
+          <div class="level-preview"><i></i><span>2 LEVELS</span><b>·</b><span>NO CHECKPOINTS</span><b>·</b><span>KEEP TO THE DARK</span></div>
+        </div>
+        <div class="menu-art" aria-hidden="true">
+          <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+          <div class="art-moon"></div><div class="art-figure"><i></i><b></b></div>
+          <div class="art-caption"><span>VISIBILITY PROTOCOL</span><b>SHADOW = SAFE</b></div>
+        </div>
+        <p class="menu-footer">FIELD MANUAL <span>•</span> NIGHT OPS / 0849</p>
+      </section>
+
+      <section class="screen instructions-screen is-hidden" id="instructions-screen">
+        <div class="dialog-card">
+          <p class="eyebrow"><span></span> FIELD MANUAL / 01</p>
+          <h2>Move with the dark.</h2>
+          <p class="dialog-intro">Your disguise only works when your <strong>entire body</strong> is inside a shadow and no light touches you.</p>
+          <div class="instruction-grid">
+            <div><kbd>W A S D</kbd><span>or arrow keys to move</span></div>
+            <div><span class="legend-dot shadow-dot"></span><span>Blue-violet zones are cover</span></div>
+            <div><span class="legend-dot light-dot"></span><span>Warm light reveals you</span></div>
+            <div><kbd>ESC</kbd><span>pause or resume</span></div>
+          </div>
+          <p class="fine-print">Guards need a clear line of sight. Watch their patrols, wait for an opening, and reach the glowing exit. Level two adds moving lights, shifting cover, and a 75-second limit.</p>
+          <button class="button button-primary" id="close-instructions" type="button">GOT IT <span>→</span></button>
+        </div>
+      </section>
+
+      <section class="screen pause-screen is-hidden" id="pause-screen">
+        <div class="dialog-card compact-card">
+          <p class="eyebrow"><span></span> OPERATION PAUSED</p>
+          <h2>Hold position.</h2>
+          <p class="dialog-intro">The patrols are waiting. Take a breath, then get moving.</p>
+          <div class="menu-actions">
+            <button class="button button-primary" id="resume-button" type="button">RESUME <span>→</span></button>
+            <button class="button button-quiet" id="pause-restart-button" type="button">RESTART LEVEL <span>↻</span></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen result-screen is-hidden" id="result-screen">
+        <div class="dialog-card compact-card">
+          <p class="eyebrow" id="result-eyebrow"><span></span> MISSION UPDATE</p>
+          <h2 id="result-title">Mission complete.</h2>
+          <p class="dialog-intro" id="result-copy"></p>
+          <div class="result-score" id="result-score"></div>
+          <div class="menu-actions">
+            <button class="button button-primary" id="result-primary" type="button">CONTINUE <span>→</span></button>
+            <button class="button button-quiet" id="result-menu" type="button">MAIN MENU <span>↗</span></button>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <footer class="page-footer">
+      <span>G0849 <b>SHADOW DISGUISE</b></span>
+      <span class="footer-controls"><kbd>WASD</kbd> / <kbd>↑ ↓ ← →</kbd> MOVE <i>·</i> <kbd>ESC</kbd> PAUSE</span>
+      <span class="footer-status"><i></i> SYSTEM READY</span>
+    </footer>
+  </main>
+  <script defer src="js/collision.js"></script>
+  <script defer src="js/player.js"></script>
+  <script defer src="js/shadows.js"></script>
+  <script defer src="js/lighting.js"></script>
+  <script defer src="js/guards.js"></script>
+  <script defer src="js/levels.js"></script>
+  <script defer src="js/audio.js"></script>
+  <script defer src="js/hud.js"></script>
+  <script defer src="js/game.js"></script>
+  <script defer src="js/main.js"></script>
+</body>
+</html>
